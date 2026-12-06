@@ -1047,6 +1047,8 @@ I've written about this repo as it grew, on my blog
 - [Mazes, Maps, Glyphs and a Space City](https://blog.0x32.co.uk/posts/generative-art-scripts/):
   the generative art scripts, and the pixel-resolve, 3D tile, triangle-flake
   and Numba Mandelbrot scripts in `python/`.
+- [Snakes, Squid and LEGO](https://blog.0x32.co.uk/posts/snakes-and-squid/):
+  `mazes/maze_walk.py`, and the octopus stamps and LEGO squid in `octopus/`.
 
 And about the related repos listed under [Links](#links):
 
