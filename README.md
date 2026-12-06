@@ -24,6 +24,7 @@
   - [City maps](#city-maps)
   - [Glyphs](#glyphs)
   - [Space city](#space-city)
+  - [Octopus stamps](#octopus-stamps)
 - [BBC Micro BASIC](#bbc-micro-basic)
   - [MANDEL3: ECF shading on the Master 128](#mandel3-ecf-shading-on-the-master-128)
   - [MANDEL4: 6502 assembler](#mandel4-6502-assembler)
@@ -43,7 +44,8 @@ Fractal toys in three languages:
   triangle flakes, 3D-printable tiles and a pixel-resolve animation (see
   [More Python fractals](#more-python-fractals)).
 - [`mazes/`](mazes/), [`City Map Generator/`](City%20Map%20Generator/),
-  [`glyphs/`](glyphs/) and [`space_city/`](space_city/): other seeded
+  [`glyphs/`](glyphs/), [`space_city/`](space_city/) and
+  [`octopus/`](octopus/): other seeded
   generative art in Python (see [Generative art](#generative-art)).
 - [`bbc/`](bbc/): Mandelbrot sets in BBC BASIC for the BBC Micro, drawn in
   MODE 2 (see [BBC Micro BASIC](#bbc-micro-basic)).
@@ -541,8 +543,10 @@ root with it activated. The images are made by
 ### Mazes
 
 [`mazes/maze.py`](mazes/maze.py) draws maze posters with exactly one route
-between any two cells, and [`mazes/cat_maze.py`](mazes/cat_maze.py) hides
-black cats in a thick-lined meander pattern.
+between any two cells, [`mazes/cat_maze.py`](mazes/cat_maze.py) hides
+black cats in a thick-lined meander pattern, and
+[`mazes/maze_walk.py`](mazes/maze_walk.py) turns random walks into
+pixel-grid maze pictures, or into a tangle of separate paths drawn as snakes.
 
 ```sh
 python mazes/maze.py --algo wilson --size 40 60 --seed 3
@@ -591,6 +595,60 @@ python mazes/cat_maze.py --fg "#f2f0ea" --bg "#161616"  # inverted, cats.svg
 </tr>
 <tr><td align="center">maze.py --style lines --palette night --seed 3</td><td align="center">cat_maze.py --seed 11</td></tr>
 </table>
+
+#### maze_walk.py
+
+`maze_walk.py` carves a maze on a grid with a random walk and draws it as
+square passages, coloured by how far each cell is from the start or by the
+order the walk carved it. Its `walkers` mode is different: it starts many
+short self-avoiding walks that never touch, and `--snake` draws each one as a
+striped snake with a tapered tail, eyes and a forked tongue. Without a seed it
+picks one and prints it, so a picture you like can be made again.
+
+```sh
+python mazes/maze_walk.py                                   # 60 × 40 mono maze, maze.png
+python mazes/maze_walk.py -W 120 -H 80 -c 6 --algo wilson --colour distance
+python mazes/maze_walk.py --seed 8 --start centre --colour gradient --wall 5 -o walk.png
+python mazes/maze_walk.py --algo walkers --snake --colour gradient -c 16 --wall 4 -o snakes.png
+python mazes/maze_walk.py --algo walkers --gap 0 --straight 0.8 --fill 0.3   # sparse, straighter paths
+```
+
+| Option             | Effect                                                              |
+| ------------------ | ------------------------------------------------------------------- |
+| `--algo ALGO`      | `backtrack` (default): long winding corridors; `aldous`: Aldous–Broder, uniform but slow on big grids; `wilson`: uniform and fast; `walkers`: separate paths |
+| `--colour MODE`    | `mono` (default), `gradient` (carve order, or along each walker) or `distance` (from the start; one colour per walker) |
+| `-W N`, `-H N`     | Grid size in cells (default 60 × 40)                                |
+| `-c PX`, `--wall PX` | Passage width (default 10) and wall thickness (default: same as the passage) |
+| `--start WHERE`    | `corner` (default), `centre` or `random`                            |
+| `--hue-span F`     | How far round the colour wheel to go (default 0.8)                  |
+| `--bg`, `--fg`     | Wall and mono passage colours, as `#rrggbb`                         |
+| `--seed N`, `-o FILE` | Seed, output file (default `maze.png`)                           |
+
+Options for `--algo walkers`:
+
+| Option              | Effect                                                             |
+| ------------------- | ------------------------------------------------------------------ |
+| `--count N`         | Most paths to draw (default: as many as fit)                       |
+| `--min-len N`, `--max-len N` | Drop paths shorter than N (default 8); stop a path at N (default 200) |
+| `--gap N`           | Spacing between paths: 0 touching, 1 one empty cell (default), 2 also diagonals |
+| `--straight F`      | 0–1 chance a path keeps going straight (default 0.5)               |
+| `--fill F`          | 0–1 fraction of cells tried as start points; lower is sparser (default 1.0) |
+| `--snake`           | Draw paths as snakes                                               |
+| `--smooth N`        | Rounds of curve smoothing for snakes, 0 for square corners (default 2) |
+| `--no-stripes`      | Plain snake bodies                                                 |
+| `--head F`          | Head size relative to the body (default 1.3)                       |
+
+<table>
+<tr>
+<td><img src="mazes/screenshots/maze-walk-distance.png" alt="Rainbow maze coloured by distance from the top-left corner"></td>
+<td><img src="mazes/screenshots/maze-walk-gradient.png" alt="Maze carved from the centre, coloured by carve order"></td>
+</tr>
+<tr><td align="center">--seed 3 --colour distance</td><td align="center">--seed 8 --start centre --colour gradient -W 48 -H 32 --wall 5</td></tr>
+</table>
+
+`maze_walk.py --seed 5 --algo walkers --snake --colour gradient -W 40 -H 28 -c 16 --wall 4`
+
+![Dozens of striped rainbow snakes winding between each other on black](mazes/screenshots/maze-walk-snakes.png)
 
 ### City maps
 
@@ -663,6 +721,47 @@ python space_city/space_city.py [seed] [out.png]
 `space_city.py 42`
 
 <img src="space_city/screenshots/space-city.png" width="600" alt="Black and white space city with radial hubs for seed 42">
+
+### Octopus stamps
+
+[`octopus/octopus.py`](octopus/octopus.py) makes blocky octopuses and squid
+that look like rubber-stamp prints. Everything sits on a square grid: the
+head is a block of tiles with rounded top corners, the eyes are split rings,
+and each of the eight tentacles is a random walk of tiles that bends with
+quarter-circle elbows and usually ends in a hook. Tentacles can cross, with
+an over/under weave, and three or four are pushed to the back in grey. Squid
+get a pointed mantle, fins and two long clubbed tentacles. A final noise pass
+roughens the edges and speckles the ink. Without a seed it picks one and
+prints it.
+
+```sh
+python octopus/octopus.py                         # one random creature, octopus.png
+python octopus/octopus.py --kind squid --seed 7
+python octopus/octopus.py --sheet 3x3 --cell 30 -o sheet.png
+python octopus/octopus.py --symmetric --no-texture --fade 0
+```
+
+| Option           | Effect                                                          |
+| ---------------- | --------------------------------------------------------------- |
+| `--kind KIND`    | `octopus`, `squid` or `random` (default; two-thirds octopus)    |
+| `--sheet CxR`    | Contact sheet of C × R creatures, seeds counting up from `--seed` |
+| `--cell PX`      | Tile size (default 60; each creature is 14 tiles square)        |
+| `--symmetric`    | Mirror the tentacles left to right                              |
+| `--no-texture`   | Clean flat shapes, no stamp texture                             |
+| `--fade F`       | How pale the back tentacles are: 0 no depth, up to 0.9 very faint (default 0.55) |
+| `--seed N`, `-o FILE` | Seed, output file (default `octopus.png`)                  |
+
+<table>
+<tr>
+<td><img src="octopus/screenshots/octopus.png" width="320" alt="Stamped black octopus with grey back tentacles"></td>
+<td><img src="octopus/screenshots/squid.png" width="320" alt="Symmetric stamped squid with fins and clubbed tentacles"></td>
+</tr>
+<tr><td align="center">--seed 7</td><td align="center">--seed 12 --kind squid --symmetric</td></tr>
+</table>
+
+`octopus.py --seed 1 --sheet 3x3 --cell 30`
+
+<img src="octopus/screenshots/octopus-sheet.png" width="600" alt="Contact sheet of nine stamped octopuses and squid">
 
 ## BBC Micro BASIC
 
