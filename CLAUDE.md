@@ -9,7 +9,7 @@ Five standalone Free Pascal programs in `pascal/` (with their `Makefile`, `tools
 Other folders, all documented in the README:
 
 - `python/`: standalone Python fractal scripts, the shared `requirements.txt` and `.venv` (gitignored), and `screenshots.sh`.
-- `mazes/` (`maze.py`, `cat_maze.py`, `maze_walk.py`), `City Map Generator/` (`citymap.py`; note the spaces in the path), `glyphs/` (`glyphs.py`), `space_city/` (`space_city.py`) and `octopus/` (`octopus.py`): seeded generative-art scripts in Python. `glyphs_v1.py`, `glyphs_v2.py` and `space_city_old.py` are earlier versions kept for reference; change the unsuffixed script.
+- `mazes/` (`maze.py`, `cat_maze.py`, `maze_walk.py`), `City Map Generator/` (`citymap.py`; note the spaces in the path), `glyphs/` (`glyphs.py`), `space_city/` (`space_city.py`) and `octopus/` (`octopus.py`, `lego_squid.py`): seeded generative-art scripts in Python. `glyphs_v1.py`, `glyphs_v2.py` and `space_city_old.py` are earlier versions kept for reference; change the unsuffixed script.
 - `bbc/` and `c64/`: BASIC (and 6502 assembler) Mandelbrots for the BBC Micro and Commodore 64, with disc images.
 
 ## Commands
@@ -58,4 +58,4 @@ There are no tests for the Python scripts; run the one you changed. Most write t
 
 The README's screenshot section shows the exact commands used in `tools/screenshots.sh`; if output or arguments change, regenerate the screenshots and keep the README commands, usage tables and each program's header comment / `ShowHelp` text consistent.
 
-The same goes for the Python scripts and `python/screenshots.sh`, which writes to `python/screenshots/` and to `screenshots/` in `mazes/`, `glyphs/`, `space_city/`, `octopus/` and `City Map Generator/`. Record notable additions in `CHANGELOG.md`. Add any new package a script imports to `python/requirements.txt`. `fractal_tile.py` and `zoom_video.py` depend on their siblings in `python/` (`fractal_tile.py` imports `mandel` from `andromeda_zoom.py`).
+The same goes for the Python scripts and `python/screenshots.sh`, which writes to `python/screenshots/` and to `screenshots/` in `mazes/`, `glyphs/`, `space_city/`, `octopus/` and `City Map Generator/`. Record notable additions in `CHANGELOG.md`. Add any new package a script imports to `python/requirements.txt`. `fractal_tile.py` and `zoom_video.py` depend on their siblings in `python/` (`fractal_tile.py` imports `mandel` from `andromeda_zoom.py`), and `octopus/lego_squid.py` imports `Creature` from `octopus/octopus.py`, so changes to the creature generator need checking in both.

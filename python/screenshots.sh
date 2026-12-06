@@ -121,3 +121,6 @@ o=octopus/screenshots
 shrink $o/octopus.png 400
 shrink $o/squid.png 400
 shrink $o/octopus-sheet.png 800
+"$zpy" octopus/lego_squid.py --seed 12 --colour orange --stud 14 -o $o/lego-squid.png > /dev/null
+"$zpy" octopus/lego_squid.py --kind octopus --symmetric --seed 7 --colour purple --stud 20 \
+    -o $o/lego-octopus.png > /dev/null

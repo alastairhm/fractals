@@ -25,6 +25,7 @@
   - [Glyphs](#glyphs)
   - [Space city](#space-city)
   - [Octopus stamps](#octopus-stamps)
+  - [LEGO squid](#lego-squid)
 - [BBC Micro BASIC](#bbc-micro-basic)
   - [MANDEL3: ECF shading on the Master 128](#mandel3-ecf-shading-on-the-master-128)
   - [MANDEL4: 6502 assembler](#mandel4-6502-assembler)
@@ -762,6 +763,54 @@ python octopus/octopus.py --symmetric --no-texture --fade 0
 `octopus.py --seed 1 --sheet 3x3 --cell 30`
 
 <img src="octopus/screenshots/octopus-sheet.png" width="600" alt="Contact sheet of nine stamped octopuses and squid">
+
+### LEGO squid
+
+[`octopus/lego_squid.py`](octopus/lego_squid.py) grows a creature with the
+same generator as `octopus.py` (it imports `Creature` from it, so keep the two
+files together) and builds it as a top-down mosaic of standard LEGO plates on
+a blue baseplate, 32×32 or 48×48 studs where it fits. Each grid tile becomes
+2×2 studs. Tentacle bends and the octopus's head corners use Plate Round
+Corner 2×2 quarter circles, tentacle tips end in a Round 2×2, and squid clubs
+and eye rings are Round 4×4 plates, with a white Round 2×2 and black Round 1×1
+for each eye. Back tentacles are a darker shade, and a few accent studs are
+dotted on the head. Everything else is filled with rectangular plates from
+1×1 to 2×8 by a greedy packer. It prints a parts list with BrickLink part
+numbers, and can save it as CSV.
+
+```sh
+python octopus/lego_squid.py                              # random squid, lego_squid.png
+python octopus/lego_squid.py --seed 12 --colour orange
+python octopus/lego_squid.py --kind octopus --symmetric --parts parts.csv
+```
+
+| Option            | Effect                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `--kind KIND`     | `squid` (default) or `octopus`                                 |
+| `--colour SCHEME` | `red`, `orange`, `pink`, `coral`, `lime`, `purple`, `yellow` or `random` (default): body, back-tentacle and accent colours |
+| `--symmetric`     | Mirror the tentacles left to right                             |
+| `--stud PX`       | Pixels per stud (default 28)                                   |
+| `--no-baseplate`  | Leave out the baseplate                                        |
+| `--parts FILE`    | Also save the parts list as CSV, including the baseplate      |
+| `--seed N`, `-o FILE` | Seed, output file (default `lego_squid.png`)               |
+
+Part of the printed list for `--seed 12 --colour orange` (79 pieces):
+
+```text
+saved lego_squid.png (seed 12, Orange, 48x48 baseplate)
+79 pieces:
+    2 x Plate Round 1 x 1              4073  Black
+    1 x Plate 1 x 1                    3024  Dark Orange
+    ...
+```
+
+<table>
+<tr>
+<td><img src="octopus/screenshots/lego-squid.png" width="400" alt="Orange LEGO squid with dark orange back tentacles on a blue baseplate"></td>
+<td><img src="octopus/screenshots/lego-octopus.png" width="400" alt="Symmetric lavender LEGO octopus on a blue baseplate"></td>
+</tr>
+<tr><td align="center">--seed 12 --colour orange</td><td align="center">--kind octopus --symmetric --seed 7 --colour purple</td></tr>
+</table>
 
 ## BBC Micro BASIC
 
