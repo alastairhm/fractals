@@ -35,10 +35,24 @@ each section is the date the work landed on `main`. Everything before
   python octopus/octopus.py --sheet 3x3 --cell 30 -o sheet.png
   ```
 
-- Example images for both in `mazes/screenshots/` and
+- [`octopus/lego_squid.py`](octopus/lego_squid.py): builds a squid or
+  octopus from `octopus.py`'s generator as a top-down mosaic of standard
+  LEGO plates on a 32×32 or 48×48 baseplate. Quarter-circle corner plates
+  round off tentacle bends, round plates make the tips, clubs and eyes, back
+  tentacles are a darker shade, and the rest is greedily packed with 1×1 to
+  2×8 plates. Seven colour schemes, and a parts list with BrickLink part
+  numbers, optionally saved as CSV (`--parts`).
+
+  ```sh
+  python octopus/lego_squid.py --seed 12 --colour orange
+  python octopus/lego_squid.py --kind octopus --symmetric --parts parts.csv
+  ```
+
+- Example images for all three in `mazes/screenshots/` and
   `octopus/screenshots/`, made by `python/screenshots.sh`, and README
   sections ([maze_walk.py](README.md#maze_walkpy),
-  [Octopus stamps](README.md#octopus-stamps)) with usage and option tables.
+  [Octopus stamps](README.md#octopus-stamps), [LEGO squid](README.md#lego-squid))
+  with usage and option tables.
 
 ## 2026-11-25
 
