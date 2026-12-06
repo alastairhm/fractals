@@ -1,7 +1,7 @@
 #!/bin/sh
 # Regenerate the README example images for the Python scripts, in
 # python/screenshots/ and the screenshots/ folders of mazes/, glyphs/,
-# space_city/ and City Map Generator/.
+# space_city/, octopus/ and City Map Generator/.
 # Run from anywhere: python/screenshots.sh
 # Needs python3 with Pillow and NumPy, plus ffmpeg. Everything from the zoom
 # stills onwards needs the packages in requirements.txt,
@@ -85,13 +85,20 @@ done
 
 # Generative art in the sibling folders, each with its own screenshots/
 cd ../..
-mkdir -p mazes/screenshots glyphs/screenshots space_city/screenshots "City Map Generator/screenshots"
+mkdir -p mazes/screenshots glyphs/screenshots space_city/screenshots octopus/screenshots \
+    "City Map Generator/screenshots"
 
 for algo in backtracker aldous wilson; do
     "$zpy" mazes/maze.py --algo $algo --seed 3 --dpi 60 --out mazes/screenshots/maze-$algo.png
 done
 "$zpy" mazes/maze.py --style lines --palette night --seed 3 --dpi 60 --out mazes/screenshots/maze-lines.png
 "$zpy" mazes/cat_maze.py --seed 11 --scale 20 -o mazes/screenshots/cat-maze.png
+"$zpy" mazes/maze_walk.py --seed 3 --colour distance -o mazes/screenshots/maze-walk-distance.png > /dev/null
+"$zpy" mazes/maze_walk.py --seed 8 --start centre --colour gradient -W 48 -H 32 -c 10 --wall 5 \
+    -o mazes/screenshots/maze-walk-gradient.png > /dev/null
+"$zpy" mazes/maze_walk.py --seed 5 --algo walkers --snake --colour gradient -W 40 -H 28 -c 16 --wall 4 \
+    -o mazes/screenshots/maze-walk-snakes.png > /dev/null
+shrink mazes/screenshots/maze-walk-distance.png 800
 
 city="City Map Generator"
 "$zpy" "$city/citymap.py" --seed 42 --name Dishforth --dpi 60 --out "$city/screenshots/city.png"
@@ -106,3 +113,11 @@ shrink $g/glyphs-outline.png 800
 
 "$zpy" space_city/space_city.py 42 space_city/screenshots/space-city.png
 shrink space_city/screenshots/space-city.png 800
+
+o=octopus/screenshots
+"$zpy" octopus/octopus.py --seed 7 -o $o/octopus.png > /dev/null
+"$zpy" octopus/octopus.py --seed 12 --kind squid --symmetric -o $o/squid.png > /dev/null
+"$zpy" octopus/octopus.py --seed 1 --sheet 3x3 --cell 30 -o $o/octopus-sheet.png > /dev/null
+shrink $o/octopus.png 400
+shrink $o/squid.png 400
+shrink $o/octopus-sheet.png 800
