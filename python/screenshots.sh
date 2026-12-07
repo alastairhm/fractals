@@ -1,7 +1,7 @@
 #!/bin/sh
 # Regenerate the README example images for the Python scripts, in
 # python/screenshots/ and the screenshots/ folders of mazes/, glyphs/,
-# space_city/, octopus/ and City Map Generator/.
+# space_city/, octopus/, floppies/, ripples/ and City Map Generator/.
 # Run from anywhere: python/screenshots.sh
 # Needs python3 with Pillow and NumPy, plus ffmpeg. Everything from the zoom
 # stills onwards needs the packages in requirements.txt,
@@ -86,6 +86,7 @@ done
 # Generative art in the sibling folders, each with its own screenshots/
 cd ../..
 mkdir -p mazes/screenshots glyphs/screenshots space_city/screenshots octopus/screenshots floppies/screenshots \
+    ripples/screenshots \
     "City Map Generator/screenshots"
 
 for algo in backtracker aldous wilson; do
@@ -133,4 +134,14 @@ f=floppies/screenshots
 rm $f/*.svg
 for img in floppies labels rainbow blank-light; do
     shrink $f/$img.png 800
+done
+
+r=ripples/screenshots
+"$zpy" ripples/ripples.py --seed 7 -o $r/ripples.png > /dev/null
+"$zpy" ripples/ripples.py --seed 8 --foxing 0.6 -o $r/foxed.png > /dev/null
+"$zpy" ripples/ripples.py --seed 8 --torn --monster --foxing 0.5 -o $r/serpent.png > /dev/null
+"$zpy" ripples/ripples.py --seed 11 --torn --monster --foxing 0.5 -o $r/kraken.png > /dev/null
+rm $r/*.svg
+for img in ripples foxed serpent kraken; do
+    shrink $r/$img.png 800
 done
