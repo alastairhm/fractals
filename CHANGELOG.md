@@ -8,6 +8,20 @@ each section is the date the work landed on `main`. Everything before
 
 ### Added
 
+- [`floppies/floppies.py`](floppies/floppies.py): a 10 PRINT style tiling
+  of 3.5" floppy disks, each facing one of four random directions. Every
+  so often there's a putty-coloured single density disk (no HD hole, a
+  printed "1S" band) or a 5.25" disk taking over a 2×2 group of cells.
+  Labels can be scribbles, handwritten disk names (`--labels text`, using
+  Permanent Marker and Caveat if installed) or blank. Palettes `classic`,
+  `rainbow` and `mono`. Writes an SVG, and a PNG with `cairosvg`; fonts can
+  be embedded in the SVG with `--embed-fonts`.
+
+  ```sh
+  python floppies/floppies.py --seed 1984
+  python floppies/floppies.py --labels text --palette rainbow --gap 6
+  ```
+
 - [`mazes/maze_walk.py`](mazes/maze_walk.py): mazes from random walks,
   drawn as square passages on a pixel grid. Three carving algorithms
   (`backtrack`, `aldous`, `wilson`) and three colour modes (`mono`,

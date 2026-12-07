@@ -26,6 +26,7 @@
   - [Space city](#space-city)
   - [Octopus stamps](#octopus-stamps)
   - [LEGO squid](#lego-squid)
+  - [Floppy disks](#floppy-disks)
 - [BBC Micro BASIC](#bbc-micro-basic)
   - [MANDEL3: ECF shading on the Master 128](#mandel3-ecf-shading-on-the-master-128)
   - [MANDEL4: 6502 assembler](#mandel4-6502-assembler)
@@ -45,8 +46,8 @@ Fractal toys in three languages:
   triangle flakes, 3D-printable tiles and a pixel-resolve animation (see
   [More Python fractals](#more-python-fractals)).
 - [`mazes/`](mazes/), [`City Map Generator/`](City%20Map%20Generator/),
-  [`glyphs/`](glyphs/), [`space_city/`](space_city/) and
-  [`octopus/`](octopus/): other seeded
+  [`glyphs/`](glyphs/), [`space_city/`](space_city/),
+  [`octopus/`](octopus/) and [`floppies/`](floppies/): other seeded
   generative art in Python (see [Generative art](#generative-art)).
 - [`bbc/`](bbc/): Mandelbrot sets in BBC BASIC for the BBC Micro, drawn in
   MODE 2 (see [BBC Micro BASIC](#bbc-micro-basic)).
@@ -810,6 +811,63 @@ saved lego_squid.png (seed 12, Orange, 48x48 baseplate)
 <td><img src="octopus/screenshots/lego-octopus.png" width="400" alt="Symmetric lavender LEGO octopus on a blue baseplate"></td>
 </tr>
 <tr><td align="center">--seed 12 --colour orange</td><td align="center">--kind octopus --symmetric --seed 7 --colour purple</td></tr>
+</table>
+
+### Floppy disks
+
+[`floppies/floppies.py`](floppies/floppies.py) is a riff on the C64's
+`10 PRINT CHR$(205.5+RND(1)); : GOTO 10`, tiled with 3.5" floppy disks instead
+of slashes. Each cell picks one of four directions for its disk to face, and
+the cut corner, metal shutter and label make the pattern. Each disk has a
+shutter with its window, an insertion arrow, a write-protect tab (sometimes
+left open) and the HD hole. Every so often there's an older putty-coloured
+single density disk with no HD hole and a printed "1S" band, and now and
+again a 2×2 group of cells is taken over by one 5.25" disk with its hub,
+index hole, head slot and notches. It writes an SVG and, with `cairosvg`, a
+PNG. Without a seed it picks one and prints it.
+
+Labels are wobbly scribbles by default. `--labels text` hand-writes them
+instead, in felt-tip or biro, with names like `WORKBENCH 1.3`,
+`DO NOT ERASE!` and `MUM'S RECIPES`, often with a second line such as
+`DISK 2 OF 5`, a date or `720K`. A few have the old name crossed out and a
+few are left blank. This uses the free
+[Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker) and
+[Caveat](https://fonts.google.com/specimen/Caveat) fonts if they're
+installed, falling back to Comic Relief or any cursive font. `--embed-fonts
+DIR` builds the `.woff`/`.ttf` files in `DIR` into the SVG so it looks the
+same in any browser (the PNG always uses the installed fonts).
+
+```sh
+python floppies/floppies.py                                  # floppies.png and .svg
+python floppies/floppies.py --labels text --seed 1984
+python floppies/floppies.py --palette mono --colour "#1f3a68"
+python floppies/floppies.py --cols 20 --rows 12 --big 0.1 -o big.png
+```
+
+| Option              | Effect                                                         |
+| ------------------- | -------------------------------------------------------------- |
+| `--cols N`, `--rows N` | Grid size in disks (default 12 × 8)                         |
+| `--size PX`, `--gap PX` | Disk size and gap between disks (default 100 and 4)        |
+| `--palette NAME`    | `classic` (default; mostly black and grey), `rainbow` or `mono` |
+| `--colour HEX`      | Disk colour for `--palette mono` (default `#1c1c1e`)           |
+| `--bg HEX`          | Background colour (default `#14161a`)                          |
+| `--single P`        | Chance of a single density disk in each cell (default 0.06)    |
+| `--big P`           | Chance that a free 2×2 group becomes a 5.25" disk (default 0.04) |
+| `--labels STYLE`    | `scribble` (default), `text` or `blank`                        |
+| `--embed-fonts DIR` | Embed the fonts in `DIR` into the SVG                          |
+| `--seed N`, `-o FILE` | Seed, output file (default `floppies.png`; the `.svg` goes alongside) |
+
+<table>
+<tr>
+<td><img src="floppies/screenshots/floppies.png" width="400" alt="Grid of mostly black floppy disks facing random directions, with a few beige single density disks and one 5.25 inch disk"></td>
+<td><img src="floppies/screenshots/labels.png" width="400" alt="Floppy disks with handwritten labels"></td>
+</tr>
+<tr><td align="center">--seed 1984</td><td align="center">--seed 1984 --labels text</td></tr>
+<tr>
+<td><img src="floppies/screenshots/rainbow.png" width="400" alt="Floppy disks in rainbow colours"></td>
+<td><img src="floppies/screenshots/blank-light.png" width="400" alt="Floppy disks with blank labels on a cream background"></td>
+</tr>
+<tr><td align="center">--seed 1984 --palette rainbow --gap 6</td><td align="center">--seed 1984 --labels blank --bg "#f2efe6"</td></tr>
 </table>
 
 ## BBC Micro BASIC

@@ -85,7 +85,7 @@ done
 
 # Generative art in the sibling folders, each with its own screenshots/
 cd ../..
-mkdir -p mazes/screenshots glyphs/screenshots space_city/screenshots octopus/screenshots \
+mkdir -p mazes/screenshots glyphs/screenshots space_city/screenshots octopus/screenshots floppies/screenshots \
     "City Map Generator/screenshots"
 
 for algo in backtracker aldous wilson; do
@@ -124,3 +124,13 @@ shrink $o/octopus-sheet.png 800
 "$zpy" octopus/lego_squid.py --seed 12 --colour orange --stud 14 -o $o/lego-squid.png > /dev/null
 "$zpy" octopus/lego_squid.py --kind octopus --symmetric --seed 7 --colour purple --stud 20 \
     -o $o/lego-octopus.png > /dev/null
+
+f=floppies/screenshots
+"$zpy" floppies/floppies.py --seed 1984 -o $f/floppies.png > /dev/null
+"$zpy" floppies/floppies.py --seed 1984 --labels text -o $f/labels.png > /dev/null
+"$zpy" floppies/floppies.py --seed 1984 --palette rainbow --gap 6 -o $f/rainbow.png > /dev/null
+"$zpy" floppies/floppies.py --seed 1984 --labels blank --bg "#f2efe6" -o $f/blank-light.png > /dev/null
+rm $f/*.svg
+for img in floppies labels rainbow blank-light; do
+    shrink $f/$img.png 800
+done
