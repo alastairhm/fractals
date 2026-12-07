@@ -47,7 +47,8 @@ Fractal toys in three languages:
   [More Python fractals](#more-python-fractals)).
 - [`mazes/`](mazes/), [`City Map Generator/`](City%20Map%20Generator/),
   [`glyphs/`](glyphs/), [`space_city/`](space_city/),
-  [`octopus/`](octopus/) and [`floppies/`](floppies/): other seeded
+  [`octopus/`](octopus/), [`floppies/`](floppies/) and
+  [`ripples/`](ripples/): other seeded
   generative art in Python (see [Generative art](#generative-art)).
 - [`bbc/`](bbc/): Mandelbrot sets in BBC BASIC for the BBC Micro, drawn in
   MODE 2 (see [BBC Micro BASIC](#bbc-micro-basic)).
@@ -868,6 +869,71 @@ python floppies/floppies.py --cols 20 --rows 12 --big 0.1 -o big.png
 <td><img src="floppies/screenshots/blank-light.png" width="400" alt="Floppy disks with blank labels on a cream background"></td>
 </tr>
 <tr><td align="center">--seed 1984 --palette rainbow --gap 6</td><td align="center">--seed 1984 --labels blank --bg "#f2efe6"</td></tr>
+</table>
+
+### Ripples
+
+[`ripples/ripples.py`](ripples/ripples.py) is based on a pen drawing: a
+black field of rounded paper-coloured tiles, broken up by clusters of
+concentric ripple circles, slightly wobbly and off-centre as if drawn by
+hand. The tiles shrink to dots as they crowd the ripples, and small dots fill
+the gaps between them. In one patch, grown in from a random point on the
+edge, the tiles swell until the gaps between them are hairlines and then
+dissolve into bare paper, with fine ink lines bleeding out along the grid
+(some ending in a little cross). It writes an SVG and, with `cairosvg`, a
+PNG. Without a seed it picks one and prints it.
+
+Three extras can be added, each with its own random numbers, so a seed
+draws the same picture with or without them:
+
+- `--foxing AMOUNT` ages the paper like an old map or book: a yellowed
+  tone, darker edges, clusters of rusty spots gathered towards the edges,
+  fine specks and now and then a faint tide-mark ring. 0.4 to 0.6 looks
+  most natural.
+- `--torn` puts the sheet on a dark desk with a shadow and tears its edges.
+  Each side is torn differently, from nearly clean to ragged, sometimes with
+  a deep bite into the drawing or a corner ripped off.
+- `--monster` adds a sea monster built from random parts in a patch of plain
+  tiles, the "water". Most are serpents: a tail fin, one to three humps and
+  sometimes two or three heads, with any of spikes, stripes, spots, scales,
+  horns, a frill, whiskers, fangs, a forked tongue and one to three eyes.
+  The rest are krakens, with curling tentacles and suckers and sometimes a
+  head peering out. It breaks the surface in flattened rings, is scaled down
+  to fit the biggest clear patch, and is left out if there's no room. This
+  needs `shapely`.
+
+```sh
+python ripples/ripples.py                                    # ripples_<seed>.png and .svg
+python ripples/ripples.py --seed 7 -o ripples.png
+python ripples/ripples.py --seed 8 --torn --monster --foxing 0.5
+python ripples/ripples.py --count 6 --circles 1.5 --paper 0
+```
+
+| Option              | Effect                                                         |
+| ------------------- | -------------------------------------------------------------- |
+| `--cols N`, `--rows N` | Grid size in tiles (default 36 × 52)                        |
+| `--cell PX`         | Tile cell size (default 20)                                    |
+| `--circles X`       | How many ripples, as a multiplier (default 1)                  |
+| `--paper X`         | Size of the bare-paper patch (default 1; 0 for none)           |
+| `--wobble X`        | How hand-drawn the rings look (default 0.045)                  |
+| `--foxing AMOUNT`   | Age the paper, 0 (off, default) to 1 (heavy)                   |
+| `--torn`, `--desk HEX` | Torn edges, and the colour behind them (default `#2f2a26`) |
+| `--monster`         | Add a sea monster if there's room                              |
+| `--count N`         | Make N pictures with consecutive seeds                         |
+| `--scale X`, `--no-png` | PNG scale (default 2), or write only the SVG               |
+| `--seed N`, `-o FILE` | Seed, output file (default `ripples_<seed>.png`, with `_monster`, `_foxed` and `_torn` added for the extras; the `.svg` goes alongside) |
+
+<table>
+<tr>
+<td><img src="ripples/screenshots/ripples.png" width="400" alt="Black field of cream rounded tiles with clusters of concentric ripple circles and a patch of bare paper"></td>
+<td><img src="ripples/screenshots/foxed.png" width="400" alt="The same style on aged paper with brown foxing spots"></td>
+</tr>
+<tr><td align="center">--seed 7</td><td align="center">--seed 8 --foxing 0.6</td></tr>
+<tr>
+<td><img src="ripples/screenshots/serpent.png" width="400" alt="Torn, foxed sheet with a spiky sea serpent rising from the tiles"></td>
+<td><img src="ripples/screenshots/kraken.png" width="400" alt="Torn, foxed sheet with kraken tentacles rising from the tiles"></td>
+</tr>
+<tr><td align="center">--seed 8 --torn --monster --foxing 0.5</td><td align="center">--seed 11 --torn --monster --foxing 0.5</td></tr>
 </table>
 
 ## BBC Micro BASIC

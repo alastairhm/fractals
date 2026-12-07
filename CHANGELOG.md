@@ -8,6 +8,19 @@ each section is the date the work landed on `main`. Everything before
 
 ### Added
 
+- [`ripples/ripples.py`](ripples/ripples.py): a black field of rounded
+  tiles broken up by clusters of hand-drawn concentric ripples, with the
+  tiles shrinking to dots near the ripples and swelling into a patch of bare
+  paper with ink lines bleeding out. `--foxing` ages the paper like an old
+  map, `--torn` tears the edges at random, and `--monster` adds a randomly
+  built sea serpent, hydra or kraken in a clear patch of tiles, scaled to fit
+  or left out if there's no room. Writes an SVG, and a PNG with `cairosvg`.
+
+  ```sh
+  python ripples/ripples.py --seed 7
+  python ripples/ripples.py --seed 8 --torn --monster --foxing 0.5
+  ```
+
 - [`floppies/floppies.py`](floppies/floppies.py): a 10 PRINT style tiling
   of 3.5" floppy disks, each facing one of four random directions. Every
   so often there's a putty-coloured single density disk (no HD hole, a
