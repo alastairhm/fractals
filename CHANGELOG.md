@@ -8,6 +8,18 @@ each section is the date the work landed on `main`. Everything before
 
 ### Added
 
+- [`cracks/cracks.py`](cracks/cracks.py): a square cracked into rounded
+  pieces along rays fanning out from a random hub, with a cluster of small
+  pebbles at the hub and a round-ended wedge for a sunburst look. `--grid N`
+  tiles it 10 PRINT style with rotated tiles, `--halftone edge|hub` shades
+  the pieces with a dot screen, and `--sheet 4x4` makes a labelled contact
+  sheet of consecutive seeds. Writes a PNG, and an SVG with `--svg`.
+
+  ```sh
+  python cracks/cracks.py --seed 5 --halftone hub
+  python cracks/cracks.py --seed 101 --halftone hub --sheet 4x4 -o sheet.png
+  ```
+
 - [`ripples/ripples.py`](ripples/ripples.py): a black field of rounded
   tiles broken up by clusters of hand-drawn concentric ripples, with the
   tiles shrinking to dots near the ripples and swelling into a patch of bare
