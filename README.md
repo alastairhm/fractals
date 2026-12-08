@@ -27,6 +27,8 @@
   - [Octopus stamps](#octopus-stamps)
   - [LEGO squid](#lego-squid)
   - [Floppy disks](#floppy-disks)
+  - [Ripples](#ripples)
+  - [Cracked tiles](#cracked-tiles)
 - [BBC Micro BASIC](#bbc-micro-basic)
   - [MANDEL3: ECF shading on the Master 128](#mandel3-ecf-shading-on-the-master-128)
   - [MANDEL4: 6502 assembler](#mandel4-6502-assembler)
@@ -47,8 +49,8 @@ Fractal toys in three languages:
   [More Python fractals](#more-python-fractals)).
 - [`mazes/`](mazes/), [`City Map Generator/`](City%20Map%20Generator/),
   [`glyphs/`](glyphs/), [`space_city/`](space_city/),
-  [`octopus/`](octopus/), [`floppies/`](floppies/) and
-  [`ripples/`](ripples/): other seeded
+  [`octopus/`](octopus/), [`floppies/`](floppies/),
+  [`ripples/`](ripples/) and [`cracks/`](cracks/): other seeded
   generative art in Python (see [Generative art](#generative-art)).
 - [`bbc/`](bbc/): Mandelbrot sets in BBC BASIC for the BBC Micro, drawn in
   MODE 2 (see [BBC Micro BASIC](#bbc-micro-basic)).
@@ -935,6 +937,67 @@ python ripples/ripples.py --count 6 --circles 1.5 --paper 0
 </tr>
 <tr><td align="center">--seed 8 --torn --monster --foxing 0.5</td><td align="center">--seed 11 --torn --monster --foxing 0.5</td></tr>
 </table>
+
+### Cracked tiles
+
+[`cracks/cracks.py`](cracks/cracks.py) cuts a square into pieces along rays
+that fan out from a random hub to the edges, plus a couple of cuts right
+across. Each ray starts a little behind its own point, so the rays cross
+each other near the hub and leave a cluster of small pebble-shaped pieces
+there. Every piece is shrunk and its corners rounded with
+[Shapely](https://shapely.readthedocs.io/) buffers, so the background shows
+through as cracks. Most tiles also get a disc next to the hub, joined to a
+neighbouring piece to make one round-ended wedge, which gives the sunburst
+look. `--grid N` tiles the picture 10 PRINT style with N × N random tiles,
+each turned 0, 90, 180 or 270 degrees.
+
+`--halftone` shades the pieces with a rotated screen of dots that swell
+until they merge into solid colour: `edge` fades each piece in from its
+edges, and `hub` makes pieces pale near the hub and solid further out. The
+dots are clipped to the pieces, in the PNG and in the SVG (`--svg`).
+`--sheet 4x4` makes a labelled contact sheet of consecutive seeds. Without a
+seed it picks one and prints it.
+
+```sh
+python cracks/cracks.py                                     # cracks.png
+python cracks/cracks.py --seed 5 --halftone hub --svg
+python cracks/cracks.py --seed 42 --grid 4
+python cracks/cracks.py --seed 101 --halftone hub --sheet 4x4 -o sheet.png
+python cracks/cracks.py --fg "#1a1a1a" --bg "#efe4cf" --halftone edge
+```
+
+| Option              | Effect                                                         |
+| ------------------- | -------------------------------------------------------------- |
+| `--size PX`         | Image size (default 1080)                                      |
+| `--grid N`          | N × N grid of rotated tiles (default 1)                        |
+| `--lines N`         | Rays per tile (default random 9–14)                            |
+| `--cuts N`          | Roughly horizontal cuts per tile (default 2)                   |
+| `--spread X`        | How loosely the rays bunch round the hub, as a fraction of the tile (default 0.05) |
+| `--gap PX`, `--radius PX` | Crack width and corner radius (default 1.6% and 2.2% of the tile) |
+| `--blob X`          | Chance of the round-ended piece in each tile (default 0.8)     |
+| `--fg HEX`, `--bg HEX` | Piece and crack colours (default black on orange)           |
+| `--halftone MODE`   | `off` (default), `edge` or `hub`                               |
+| `--fade X`          | How far the halftone fade reaches, as a fraction of the tile (default 0.08 for `edge`, 0.6 for `hub`) |
+| `--dot PX`, `--angle DEG`, `--gamma X` | Dot spacing (default size/110), screen angle (default 45) and tone curve (default 1) |
+| `--sheet CxR`       | Contact sheet of C × R consecutive seeds                       |
+| `--seed N`, `-o FILE`, `--svg` | Seed, output PNG (default `cracks.png`), and an SVG alongside |
+
+<table>
+<tr>
+<td><img src="cracks/screenshots/cracks.png" width="400" alt="Black rounded pieces separated by thin orange cracks fanning out from a hub, with small pebbles near the hub"></td>
+<td><img src="cracks/screenshots/halftone-hub.png" width="400" alt="The same picture with the pieces shaded in halftone dots, pale near the hub and solid further out"></td>
+</tr>
+<tr><td align="center">--seed 5</td><td align="center">--seed 5 --halftone hub</td></tr>
+<tr>
+<td><img src="cracks/screenshots/halftone-edge.png" width="400" alt="The same picture with each piece fading in from its edges in halftone dots"></td>
+<td><img src="cracks/screenshots/grid.png" width="400" alt="A 4 by 4 grid of small cracked tiles, each rotated at random"></td>
+</tr>
+<tr><td align="center">--seed 5 --halftone edge</td><td align="center">--seed 42 --grid 4</td></tr>
+</table>
+
+<img src="cracks/screenshots/sheet.png" width="800" alt="Contact sheet of 16 cracked tiles in hub halftone, seeds 101 to 116">
+
+`--seed 101 --halftone hub --sheet 4x4`
 
 ## BBC Micro BASIC
 

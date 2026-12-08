@@ -1,7 +1,7 @@
 #!/bin/sh
 # Regenerate the README example images for the Python scripts, in
 # python/screenshots/ and the screenshots/ folders of mazes/, glyphs/,
-# space_city/, octopus/, floppies/, ripples/ and City Map Generator/.
+# space_city/, octopus/, floppies/, ripples/, cracks/ and City Map Generator/.
 # Run from anywhere: python/screenshots.sh
 # Needs python3 with Pillow and NumPy, plus ffmpeg. Everything from the zoom
 # stills onwards needs the packages in requirements.txt,
@@ -86,7 +86,7 @@ done
 # Generative art in the sibling folders, each with its own screenshots/
 cd ../..
 mkdir -p mazes/screenshots glyphs/screenshots space_city/screenshots octopus/screenshots floppies/screenshots \
-    ripples/screenshots \
+    ripples/screenshots cracks/screenshots \
     "City Map Generator/screenshots"
 
 for algo in backtracker aldous wilson; do
@@ -145,3 +145,14 @@ rm $r/*.svg
 for img in ripples foxed serpent kraken; do
     shrink $r/$img.png 800
 done
+
+c=cracks/screenshots
+"$zpy" cracks/cracks.py --seed 5 -o $c/cracks.png > /dev/null
+"$zpy" cracks/cracks.py --seed 5 --halftone hub -o $c/halftone-hub.png > /dev/null
+"$zpy" cracks/cracks.py --seed 5 --halftone edge -o $c/halftone-edge.png > /dev/null
+"$zpy" cracks/cracks.py --seed 42 --grid 4 -o $c/grid.png > /dev/null
+"$zpy" cracks/cracks.py --seed 101 --halftone hub --sheet 4x4 -o $c/sheet.png > /dev/null
+for img in cracks halftone-hub halftone-edge grid; do
+    shrink $c/$img.png 400
+done
+shrink $c/sheet.png 800
