@@ -51,7 +51,9 @@ Fractal toys in three languages:
   [`glyphs/`](glyphs/), [`space_city/`](space_city/),
   [`octopus/`](octopus/), [`floppies/`](floppies/),
   [`ripples/`](ripples/) and [`cracks/`](cracks/): other seeded
-  generative art in Python (see [Generative art](#generative-art)).
+  generative art in Python (see [Generative art](#generative-art)). The
+  squid and floppy disks also have browser versions in `octopus/web/` and
+  `floppies/web/`.
 - [`bbc/`](bbc/): Mandelbrot sets in BBC BASIC for the BBC Micro, drawn in
   MODE 2 (see [BBC Micro BASIC](#bbc-micro-basic)).
 - [`c64/`](c64/): Mandelbrot sets in Commodore BASIC V2 for the C64, drawn
@@ -816,6 +818,27 @@ saved lego_squid.png (seed 12, Orange, 48x48 baseplate)
 <tr><td align="center">--seed 12 --colour orange</td><td align="center">--kind octopus --symmetric --seed 7 --colour purple</td></tr>
 </table>
 
+#### Squid generator in the browser
+
+[`octopus/web/`](octopus/web/) is a JavaScript port of `octopus.py` and
+`lego_squid.py` that runs in the browser, with no server and no libraries.
+Open [`index.html`](octopus/web/index.html) (straight from disk works) and
+pick block print or LEGO, squid, octopus or either, a seed and symmetric
+tentacles. Block print has ink colours, the back-tentacle fade and the stamp
+texture; LEGO has the colour schemes, the baseplate and the full parts list
+with BrickLink numbers. It downloads the picture as a PNG and the parts list
+as a CSV. The seed and settings go in the address, so **Copy link** shares a
+creature, and **N** rolls a new one. It uses its own random number generator,
+so a seed doesn't give the same creature as the Python scripts.
+
+| File | What it is |
+| ---- | ---------- |
+| `squid-generator.js`, `squid-generator.css` | The generator and its styles (scoped to `.sqg`, so they don't clash with a page's own CSS) |
+| `index.html` | A standalone page around them |
+| `hugo-shortcode.html` | The same markup as a Hugo shortcode, as used on the [blog](https://blog.0x32.co.uk/posts/squid-generator/) (`layouts/_shortcodes/squid-generator.html`, with the JS and CSS in `static/squid-generator/`) |
+
+<img src="octopus/screenshots/web.png" width="600" alt="The squid generator web page showing a coral LEGO squid on a blue baseplate beside its controls">
+
 ### Floppy disks
 
 [`floppies/floppies.py`](floppies/floppies.py) is a riff on the C64's
@@ -872,6 +895,27 @@ python floppies/floppies.py --cols 20 --rows 12 --big 0.1 -o big.png
 </tr>
 <tr><td align="center">--seed 1984 --palette rainbow --gap 6</td><td align="center">--seed 1984 --labels blank --bg "#f2efe6"</td></tr>
 </table>
+
+#### Falling floppies
+
+[`floppies/web/falling.html`](floppies/web/falling.html) is an animated
+browser version: one HTML file with no libraries (just the two Google fonts
+for handwritten labels). Disks fall slowly into random columns and stack up
+from the bottom. When the screen is full it holds for ten seconds, then every
+disk tumbles off the bottom and a new random box starts. The drawing is a
+port of `floppies.py` to the canvas, with the same disks, palettes and
+labels; each disk is drawn once, already rotated, into its own small canvas,
+and the animation just moves those around. A column takes one falling disk at
+a time, and a 5.25" disk only drops onto two neighbouring columns of the same
+height. Disk size follows the screen, and the drop rate is set so a full
+screen takes about 30 seconds. With reduced motion turned on, the box fills
+straight away.
+
+Move the mouse or tap to show a small bar for the `classic` or `rainbow`
+palette, scribbled, handwritten (`Names`) or blank labels, and Restart. It's
+running on the [blog](https://blog.0x32.co.uk/posts/falling-floppies/).
+
+<img src="floppies/screenshots/falling.png" width="600" alt="A screen completely filled with fallen 3.5 inch and 5.25 inch floppy disks">
 
 ### Ripples
 
@@ -1236,6 +1280,14 @@ I've written about this repo as it grew, on my blog
   and Numba Mandelbrot scripts in `python/`.
 - [Snakes, Squid and LEGO](https://blog.0x32.co.uk/posts/snakes-and-squid/):
   `mazes/maze_walk.py`, and the octopus stamps and LEGO squid in `octopus/`.
+- [Roll Your Own Squid](https://blog.0x32.co.uk/posts/squid-generator/):
+  the browser squid generator in `octopus/web/`, running in the post.
+- [10 PRINT with Floppy Disks](https://blog.0x32.co.uk/posts/floppy-disk-10-print/):
+  `floppies/floppies.py`.
+- [Cracks and Ripples](https://blog.0x32.co.uk/posts/cracks-and-ripples/):
+  `ripples/ripples.py` and `cracks/cracks.py`.
+- [Falling Floppies](https://blog.0x32.co.uk/posts/falling-floppies/):
+  the animated `floppies/web/falling.html`, running in the post.
 
 And about the related repos listed under [Links](#links):
 

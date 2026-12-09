@@ -8,6 +8,20 @@ each section is the date the work landed on `main`. Everything before
 
 ### Added
 
+- [`floppies/web/falling.html`](floppies/web/falling.html): an animated
+  browser version of `floppies.py`. Disks fall into random columns and stack
+  up until the screen is full, hold for ten seconds, then all drop off the
+  bottom and it starts again. Palette and label style can be switched from a
+  small bar. One HTML file, no libraries; it's on the blog as
+  [Falling Floppies](https://blog.0x32.co.uk/posts/falling-floppies/).
+
+- [`octopus/web/`](octopus/web/): the squid generator in the browser, a
+  JavaScript port of `octopus.py` and `lego_squid.py` with block print and
+  LEGO styles, PNG and parts-list CSV downloads and shareable links.
+  `index.html` is a standalone page; `hugo-shortcode.html` is the shortcode
+  the blog uses for
+  [Roll Your Own Squid](https://blog.0x32.co.uk/posts/squid-generator/).
+
 - [`cracks/cracks.py`](cracks/cracks.py): a square cracked into rounded
   pieces along rays fanning out from a random hub, with a cluster of small
   pebbles at the hub and a round-ended wedge for a sunburst look. `--grid N`
