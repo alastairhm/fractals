@@ -10,6 +10,7 @@ Other folders, all documented in the README:
 
 - `python/`: standalone Python fractal scripts, the shared `requirements.txt` and `.venv` (gitignored), and `screenshots.sh`.
 - `mazes/` (`maze.py`, `cat_maze.py`, `maze_walk.py`), `City Map Generator/` (`citymap.py`; note the spaces in the path), `glyphs/` (`glyphs.py`), `space_city/` (`space_city.py`), `octopus/` (`octopus.py`, `lego_squid.py`), `floppies/` (`floppies.py`), `ripples/` (`ripples.py`) and `cracks/` (`cracks.py`): seeded generative-art scripts in Python. `glyphs_v1.py`, `glyphs_v2.py` and `space_city_old.py` are earlier versions kept for reference; change the unsuffixed script.
+- `octopus/web/` (`squid-generator.js`/`.css`, `index.html`, `hugo-shortcode.html`) and `floppies/web/falling.html`: browser (JavaScript, no build step, no libraries) versions of the squid and floppy generators. They're also deployed on the blog (repo `alastairhm/0x32`: `static/squid-generator/` + `layouts/_shortcodes/squid-generator.html`, and `static/floppies/falling.html`), so a fix here should be copied there too. They use their own seeded RNG, so seeds don't match the Python scripts. Test by opening them in a browser (they work from `file://`). Their README images, `octopus/screenshots/web.png` and `floppies/screenshots/falling.png`, are taken by hand, not by `python/screenshots.sh`.
 - `bbc/` and `c64/`: BASIC (and 6502 assembler) Mandelbrots for the BBC Micro and Commodore 64, with disc images.
 
 ## Commands
